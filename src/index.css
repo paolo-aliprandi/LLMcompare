@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Research-grade neutral palette - crisp and professional */
+    --background: 0 0% 99%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Refined blue accent */
+    --primary: 220 90% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 20% 10%;
+
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 10% 40%;
+
+    --accent: 220 14% 96%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 220 90% 52%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens for LLM comparison */
+    --surface-elevated: 0 0% 100%;
+    --surface-sunken: 220 14% 96%;
+    --answer-card: 0 0% 100%;
+    --answer-card-hover: 220 20% 98%;
+    --answer-card-selected: 220 90% 97%;
+    --answer-card-border: 220 13% 88%;
+    --answer-card-border-selected: 220 90% 60%;
+    
+    /* Vote colors */
+    --vote-default: 220 14% 95%;
+    --vote-hover: 220 90% 95%;
+    --vote-selected: 220 90% 52%;
+    
+    /* Model badge colors - distinct and professional */
+    --model-a: 220 90% 52%;
+    --model-b: 160 70% 40%;
+    --model-c: 270 60% 55%;
+    --model-d: 32 95% 48%;
+    --model-e: 350 75% 55%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -4px hsl(0 0% 0% / 0.1);
+    --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.04), 0 1px 2px -1px hsl(0 0% 0% / 0.04);
+    --shadow-card-hover: 0 4px 12px 0 hsl(0 0% 0% / 0.08), 0 2px 4px -2px hsl(0 0% 0% / 0.06);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 213 94% 58%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 213 94% 58%;
+
+    --surface-elevated: 222 47% 10%;
+    --surface-sunken: 222 47% 5%;
+    --answer-card: 222 47% 10%;
+    --answer-card-hover: 222 47% 12%;
+    --answer-card-selected: 213 50% 15%;
+    --answer-card-border: 217 33% 20%;
+    --answer-card-border-selected: 213 94% 58%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Answer card consistent styling */
+  .answer-card {
+    @apply bg-answer-card border border-answer-card-border rounded-xl transition-all duration-200;
+    box-shadow: var(--shadow-card);
+  }
+
+  .answer-card:hover {
+    @apply bg-answer-card-hover border-answer-card-border;
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .answer-card.selected {
+    @apply bg-answer-card-selected border-answer-card-border-selected;
+    border-width: 2px;
+    box-shadow: 0 0 0 3px hsl(var(--answer-card-border-selected) / 0.2), var(--shadow-card-hover);
+    transform: scale(1.01);
+  }
+
+  /* Model badges with letter labels */
+  .model-badge {
+    @apply inline-flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold;
+  }
+
+  .model-badge-a { @apply bg-model-a/10 text-model-a; }
+  .model-badge-b { @apply bg-model-b/10 text-model-b; }
+  .model-badge-c { @apply bg-model-c/10 text-model-c; }
+  .model-badge-d { @apply bg-model-d/10 text-model-d; }
+  .model-badge-e { @apply bg-model-e/10 text-model-e; }
+
+  /* Vote button styling */
+  .vote-button {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 border-2 border-transparent;
+    @apply bg-vote-default text-foreground;
+  }
+
+  .vote-button:hover {
+    @apply bg-vote-hover;
+  }
+
+  .vote-button.selected {
+    @apply bg-primary text-primary-foreground border-primary;
+  }
+
+  /* Streaming text animation */
+  .streaming-cursor::after {
+    content: '▋';
+    @apply animate-pulse text-primary ml-0.5;
+  }
+}
+
+@layer utilities {
+  /* Custom shadows as utilities */
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Gradient text for branding */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/70;
+  }
+}
